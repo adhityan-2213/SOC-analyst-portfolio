@@ -28,9 +28,9 @@ Dataset: sample_auth_logs.csv
 
 Total Events: 6
 
-Event ID| Description| Count
-4625| Failed Logon| 4
-4624| Successful Logon| 2
+- Event ID 4625 - Failed Logon: 4 events
+- Event ID 4624 - Successful Logon: 2 events
+- Total Events: 6
 
 5. Investigation Findings
 
@@ -55,13 +55,12 @@ Note: The normal IP is an assumed baseline supplied in the training scenario, no
 
 6. Event Timeline
 
-Time| Event ID| Account| Result
-09:00:10| 4625| admin| Failed
-09:00:25| 4625| admin| Failed
-09:00:41| 4625| admin| Failed
-09:01:05| 4624| admin| Success
-09:05:12| 4624| user01| Success
-09:08:30| 4625| guest| Failed
+- 09:00:10 – Admin – Failed – Event ID 4625
+- 09:00:25 – Admin – Failed – Event ID 4625
+- 09:00:41 – Admin – Failed – Event ID 4625
+- 09:01:05 – Admin – Success – Event ID 4624
+- 09:05:12 – user01 – Success – Event ID 4624
+- 09:08:30 – guest – Failed – Event ID 4625
 
 7. Security Analysis
 
