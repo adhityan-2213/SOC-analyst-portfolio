@@ -83,6 +83,7 @@ The following evidence should be collected:
 5. MFA records to verify additional authentication.
 6. Windows endpoint logs to examine post-login activity.
 
+
 9. Preliminary Severity Assessment
 
 Classification: Suspicious Authentication Activity
