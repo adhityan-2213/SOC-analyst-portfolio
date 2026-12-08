@@ -26,8 +26,6 @@ The investigation focuses on repeated failed login attempts followed by a succes
 
 Dataset: sample_auth_logs.csv
 
-Total Events: 6
-
 - Event ID 4625 - Failed Logon: 4 events
 - Event ID 4624 - Successful Logon: 2 events
 - Total Events: 6
