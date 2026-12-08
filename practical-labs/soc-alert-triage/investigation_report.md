@@ -118,4 +118,3 @@ The findings represent a simulated investigation and do not constitute evidence 
 - sample_auth_logs.csv
 - Investigation timeline
 - GitHub investigation documentation
-- Supporting screenshots (to be added)
