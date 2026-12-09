@@ -1,0 +1,6 @@
+Username,Department,AssignedRole,LastLogin,MFA_Enabled,ReviewFinding,RecommendedAction
+alice,IT,Global Administrator,2026-12-08,Yes,Privileged access,Verify business need and apply least privilege
+bob,Finance,Global Administrator,2026-12-07,No,Excess privilege and MFA gap,Remove unnecessary admin role and enable MFA
+charlie,HR,User,2026-06-01,Yes,Dormant account,Verify account status and disable if no longer required
+david,Sales,User,2026-12-08,No,MFA gap,Enable MFA
+emma,IT,Security Reader,2026-12-05,Yes,No immediate issue identified,Retain access subject to periodic review
