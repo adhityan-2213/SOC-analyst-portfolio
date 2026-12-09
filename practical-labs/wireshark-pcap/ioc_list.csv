@@ -1,0 +1,6 @@
+IOC_Type,IOC_Value,Observation,Assessment
+Domain,clients2.google.com,DNS query observed,Not confirmed malicious
+IPv4,142.250.77.142,DNS A record response,Not confirmed malicious
+IPv4,172.198.95.192,HTTP destination observed,Not confirmed malicious
+Domain,www.msftconnecttest.com,DNS query observed,Not confirmed malicious
+Domain,officeclient.microsoft.com,DNS query observed,Not confirmed malicious
