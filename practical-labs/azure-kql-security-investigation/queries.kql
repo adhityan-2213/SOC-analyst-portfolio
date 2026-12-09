@@ -1,0 +1,50 @@
+// ==========================================
+// Azure KQL Security Investigation
+// Synthetic Windows Authentication Events
+// ==========================================
+
+// Dataset creation
+let AuthLogs = datatable(
+    Time: datetime,
+    Username: string,
+    SourceIP: string,
+    EventID: int,
+    Status: string
+)
+[
+    datetime(2026-12-09T09:00:10Z), "admin", "192.168.1.50", 4625, "Failed",
+    datetime(2026-12-09T09:00:25Z), "admin", "192.168.1.50", 4625, "Failed",
+    datetime(2026-12-09T09:00:41Z), "admin", "192.168.1.50", 4625, "Failed",
+    datetime(2026-12-09T09:01:05Z), "admin", "192.168.1.50", 4624, "Success",
+    datetime(2026-12-09T09:05:12Z), "user01", "192.168.1.20", 4624, "Success",
+    datetime(2026-12-09T09:08:30Z), "guest", "192.168.1.75", 4625, "Failed",
+    datetime(2026-12-09T09:10:10Z), "testuser", "192.168.1.60", 4625, "Failed",
+    datetime(2026-12-09T09:10:25Z), "testuser", "192.168.1.60", 4625, "Failed",
+    datetime(2026-12-09T09:11:00Z), "testuser", "192.168.1.60", 4625, "Failed",
+    datetime(2026-12-09T09:12:15Z), "testuser", "192.168.1.60", 4624, "Success"
+];
+
+// Query 1 - View all authentication events
+AuthLogs
+| order by Time asc;
+
+// Query 2 - Filter failed login events
+AuthLogs
+| where Status == "Failed"
+| project Time, Username, SourceIP, EventID, Status
+| order by Time asc;
+
+// Query 3 - Failed login count by username and IP
+AuthLogs
+| where Status == "Failed"
+| summarize FailedCount = count() by Username, SourceIP
+| sort by FailedCount desc;
+
+// Query 4 - Correlate failed and successful logins
+AuthLogs
+| summarize
+    FailedCount = countif(Status == "Failed"),
+    SuccessCount = countif(Status == "Success")
+    by Username, SourceIP
+| where FailedCount >= 3 and SuccessCount >= 1
+| project Username, SourceIP, FailedCount, SuccessCount
