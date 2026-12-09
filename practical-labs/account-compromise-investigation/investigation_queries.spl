@@ -1,0 +1,39 @@
+// ========================================
+// SOC CAPSTONE 1
+// Account Compromise Investigation
+// Platform: Splunk Cloud
+// Dataset: day5_account_compromise.csv
+// ========================================
+
+// Query 1: Failed Authentication Events
+
+index=main sourcetype=csv source="day5_account_compromise.csv"
+| rex field=_raw "^(?<event_time>[^,]+),(?<username>[^,]+),(?<src_ip>[^,]+),(?<hostname>[^,]+),(?<event_id>[^,]+),(?<status>[^,]+)$"
+| search status="Failed"
+| table event_time username src_ip hostname event_id status
+
+
+// Query 2: Failed Login Count by Account and IP
+
+index=main sourcetype=csv source="day5_account_compromise.csv"
+| rex field=_raw "^(?<event_time>[^,]+),(?<username>[^,]+),(?<src_ip>[^,]+),(?<hostname>[^,]+),(?<event_id>[^,]+),(?<status>[^,]+)$"
+| search status="Failed"
+| stats count as FailedAttempts by username src_ip hostname
+| sort - FailedAttempts
+
+
+// Query 3: Source IP Targeting Multiple Accounts
+
+index=main sourcetype=csv source="day5_account_compromise.csv"
+| rex field=_raw "^(?<event_time>[^,]+),(?<username>[^,]+),(?<src_ip>[^,]+),(?<hostname>[^,]+),(?<event_id>[^,]+),(?<status>[^,]+)$"
+| stats dc(username) as UniqueAccounts count as TotalEvents by src_ip
+| sort - UniqueAccounts
+
+
+// Query 4: Failed and Successful Login Correlation
+
+index=main sourcetype=csv source="day5_account_compromise.csv"
+| rex field=_raw "^(?<event_time>[^,]+),(?<username>[^,]+),(?<src_ip>[^,]+),(?<hostname>[^,]+),(?<event_id>[^,]+),(?<status>[^,]+)$"
+| stats count(eval(status="Failed")) as FailedCount count(eval(status="Success")) as SuccessCount by username src_ip hostname
+| where FailedCount >= 3 AND SuccessCount >= 1
+| table username src_ip hostname FailedCount SuccessCount
