@@ -1,17 +1,21 @@
-title: Multiple Failed Windows Logon Attempts
+title: Windows Failed Logon Detection
 id: 7f3a9c21-5d62-4b81-9a20-123456789abc
 status: experimental
-description: Detects repeated failed Windows logon attempts (Event ID 4625).
+description: Detects failed Windows logon attempts using Security Event ID 4625.
 author: SOC Analyst Lab
 date: 2026-12-09
+
 logsource:
     product: windows
     service: security
+
 detection:
     selection:
         EventID: 4625
-    condition: selection | count() by TargetUserName > 5
+    condition: selection
+
 falsepositives:
-    - Users entering incorrect passwords repeatedly
+    - Users entering incorrect passwords
     - Misconfigured applications or services
+
 level: medium
