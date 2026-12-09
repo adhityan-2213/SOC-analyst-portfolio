@@ -1,24 +1,33 @@
-Account Compromise Investigation – Findings
+SOC Incident Investigation Report – Account Compromise
 
-Dataset
+1. Incident Overview
 
-- File: day5_account_compromise.csv
-- Platform: Splunk Cloud
-- Data: Synthetic authentication events
-- Total events: 14
+- Incident ID: SOC-2026-001
+- Investigation Type: Suspected Account Compromise
+- Tool: Splunk Cloud
+- Query Language: SPL
+- Dataset: Synthetic Windows Authentication Events
+- Total Events: 14
 
-Failed Login Analysis
+2. Investigation Objective
 
-- Total failed login events: 11
-- Total successful login events: 3
+Investigate repeated failed authentication attempts, identify source IPs targeting multiple accounts, and correlate failed logins with successful authentication events.
 
-Source IP Analysis
+3. Investigation Findings
 
-Source IP| Unique Accounts| Total Events
-203.0.113.50| 4| 10
-198.51.100.25| 1| 4
+Source IP: 203.0.113.50
 
-Account Analysis
+- Targeted accounts: admin, user01, user02, user03
+- Total events: 10
+- Observed pattern: Multiple accounts targeted from one source IP.
+
+Source IP: 198.51.100.25
+
+- Targeted account: guest
+- Total events: 4
+- Observed pattern: Repeated failed logins followed by a successful login.
+
+4. Account-Level Findings
 
 Account| Failed| Success
 admin| 3| 1
@@ -27,18 +36,38 @@ user02| 2| 0
 user03| 2| 0
 guest| 3| 1
 
-Key Observations
+5. Potential Attack Pattern
 
-1. Source IP 203.0.113.50 generated authentication events against four accounts.
-2. Admin recorded three failed attempts followed by one success.
-3. Guest recorded three failed attempts followed by one success.
-4. User02 and user03 recorded repeated failed attempts.
-5. User01 recorded one failed attempt and one successful login.
+The activity from 203.0.113.50 is consistent with possible password spraying because multiple accounts were targeted from a common source IP.
 
-Assessment
+The admin and guest accounts recorded repeated failed authentication attempts followed by successful logins.
 
-The activity from 203.0.113.50 is consistent with a possible password-spraying pattern. Admin and guest require further investigation.
+6. MITRE ATT&CK Mapping
 
-Limitation
+- T1110 – Brute Force
+- T1110.003 – Password Spraying (potential technique; requires further validation)
 
-The dataset is synthetic. No real account compromise was confirmed.
+7. Analyst Assessment
+
+Assessment: Suspicious authentication activity requiring further investigation.
+
+Confidence: Moderate that suspicious login patterns exist. Insufficient evidence to confirm account compromise.
+
+8. Recommended Response
+
+1. Validate whether the source IPs are authorised.
+2. Review authentication history for affected accounts.
+3. Check MFA status and unusual sign-in activity.
+4. Investigate activity following successful authentication.
+5. Escalate to the SOC L2 team if suspicious activity is confirmed.
+
+9. Conclusion
+
+The investigation identified suspicious authentication patterns involving multiple accounts and source IPs. Further validation is required before confirming an account compromise.
+
+10. Limitations
+
+- Synthetic dataset used for this exercise.
+- No real corporate endpoints or user accounts were investigated.
+- No actual account compromise was confirmed.
+- Findings represent a simulated SOC investigation.
