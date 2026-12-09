@@ -1,0 +1,5 @@
+IOC_Type,IOC_Value,Observation,Assessment
+Sender_Domain,paypa1-example.test,Lookalike spelling of PayPal,Suspicious
+Reply_To_Domain,unknown-mail.test,Does not match sender domain,Suspicious
+Source_IP,198.51.100.45,Observed in Received header,Training indicator
+URL_Hostname,paypa1-login.example.test,Lookalike login hostname,Suspicious
