@@ -1,0 +1,26 @@
+// Query 1 – Retrieve first 10 records
+StormEvents
+| take 10
+
+// Query 2 – Filter Texas events
+StormEvents
+| where State == "TEXAS"
+| take 10
+
+// Query 3 – Event count by State
+StormEvents
+| summarize EventCount = count() by State
+| sort by EventCount desc
+| take 10
+
+// Query 4 – Event count by EventType
+StormEvents
+| summarize TotalEvents = count() by EventType
+| sort by TotalEvents desc
+| take 10
+
+// Query 5 – Date filtering
+StormEvents
+| where StartTime between (datetime(2007-12-01) .. datetime(2007-12-31))
+| project StartTime, State, EventType
+| take 20
