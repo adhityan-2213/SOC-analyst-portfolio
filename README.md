@@ -2,7 +2,7 @@ ADHITYAN C | SOC ANALYST PORTFOLIO
 
 Aspiring SOC Analyst L1 | Junior Cybersecurity Analyst
 
-📍 Coimbatore, Tamil Nadu, India (Ready to relocate banglore)
+📍 Coimbatore, Tamil Nadu, India (Ready to relocate to bengaluru)
 
 🔗 GitHub: "SOC Analyst Portfolio" (https://github.com/adhityan-2213/SOC-analyst-portfolio)
 
@@ -439,7 +439,7 @@ Email: adhityaneswari@gmail.com
 
 Phone: +91 6383479515
 
-LinkedIn: https://www.linkedin.com/in/adhityan-c-a6748a419?utm_source=share_via&utm_content=profile&utm_medium=member_android
+LinkedIn: https://www.linkedin.com/in/adhityan-c
 
 GitHub: "SOC Analyst Portfolio" (https://github.com/adhityan-2213/SOC-analyst-portfolio)
 
